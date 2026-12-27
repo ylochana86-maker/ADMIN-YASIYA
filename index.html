@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="si">
 <head>
@@ -88,7 +89,10 @@ border:1px solid #197d43;background:#0c2519;color:#d9ffe8;border-radius:13px;fon
   <section class="section">
     <h2 class="title">🚀 Levelup Pass</h2>
     <div class="grid">
-      <div class="item" data-name="Levelup Pass" data-price="1520"><div class="diamond">Levelup Pass</div><div class="price">LKR 1,520/=</div></div>
+      <div class="item" data-name="Levelup Pass" data-price="1520">
+        <div class="diamond">Levelup Pass</div>
+        <div class="price">LKR 1,520/=</div>
+      </div>
     </div>
   </section>
 
@@ -122,22 +126,28 @@ border:1px solid #197d43;background:#0c2519;color:#d9ffe8;border-radius:13px;fon
 
 <script>
 const diamonds = [
- ["💎 25","100"],["💎 50","190"],["💎 100","320"],["💎 200","650"],["💎 310","960"],
- ["💎 520","1580"],["💎 830","2590"],["💎 1060","3000"],["💎 1580","4600"]
+ ["💎 25","100"],["💎 50","190"],["💎 100","320"],
+ ["💎 200","650"],["💎 310","960"],["💎 520","1580"],
+ ["💎 830","2590"],["💎 1060","3000"],["💎 1580","4600"]
 ];
+
 const memberships = [
- ["Weekly Lite","140"],["Weekly","560"],["Monthly","2850"],["VIP","3400"],["SVIP","5100"]
+ ["Weekly Lite","140"],["Weekly","560"],
+ ["Monthly","2850"],["VIP","3400"],["SVIP","5100"]
 ];
+
 let selected = null;
 
 function render(list,id){
   const el=document.getElementById(id);
   el.innerHTML=list.map((x,i)=>`<div class="item" data-name="${x[0]}" data-price="${x[1]}">
     ${i===0 && id==='memberships' ? '<span class="badge">POPULAR</span>':''}
-    <div class="diamond">${x[0]}</div><div class="price">LKR ${Number(x[1]).toLocaleString()}/=</div>
+    <div class="diamond">${x[0]}</div>
+    <div class="price">LKR ${Number(x[1]).toLocaleString()}/=</div>
   </div>`).join('');
   el.querySelectorAll('.item').forEach(card=>card.addEventListener('click',()=>select(card)));
 }
+
 function select(card){
   document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));
   card.classList.add('selected');
@@ -145,24 +155,84 @@ function select(card){
   document.getElementById('selected').textContent=selected.name;
   document.getElementById('total').textContent='LKR '+selected.price.toLocaleString()+'/=';
 }
+
 async function copyText(text,btn){
-  try{await navigator.clipboard.writeText(text);btn.textContent='COPIED';setTimeout(()=>btn.textContent='COPY',1200);}
-  catch(e){alert('Number: '+text);}
+  try{
+    await navigator.clipboard.writeText(text);
+    btn.textContent='COPIED';
+    setTimeout(()=>btn.textContent='COPY',1200);
+  }catch(e){alert('Number: '+text);}
 }
+
 function orderNow(){
   const player=document.getElementById('playerId').value.trim();
   const rn=document.getElementById('rn').value.trim();
+
   if(!player){alert('Player ID එක ඇතුළත් කරන්න.');return;}
   if(!selected){alert('Package එකක් තෝරන්න.');return;}
   if(!rn){alert('RN Number එක ඇතුළත් කරන්න.');return;}
+
   const msg=`YASIYA STORE ORDER%0A%0APlayer ID: ${encodeURIComponent(player)}%0APackage: ${encodeURIComponent(selected.name)}%0APrice: LKR ${selected.price}%0ARN Number: ${encodeURIComponent(rn)}%0A%0AEZ Cash: 0761874688`;
   window.open('https://wa.me/94761874688?text='+msg,'_blank');
 }
+
 render(diamonds,'diamonds');
 render(memberships,'memberships');
 </script>
+
+<!-- FEMALE WELCOME VOICE -->
 <script>
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+(function(){
+  const welcomeText =
+  "Welcome to ADMIN YASIYA DIAMOND STORE. " +
+  "ඔයාට අවශ්‍ය YouTube Account, TikTok Account, " +
+  "Free Fire Account, Facebook සහ Telegram Account, " +
+  "Free Fire ID Topup, මරණ දැන්වීම්, Admin Logo, " +
+  "Normal Logo, YouTube Intro සහ Websites " +
+  "එකම තැනකින් මිලදී ගන්න ඔයත් අදම එක්වන්න. " +
+  "ADMIN YASIYA ACCOUNT AND DIAMOND STORE. " +
+  "නොකඩවා අවුරුදු දෙකක විශ්වාසය නොබිඳවා රැක ඇත. " +
+  "Contact by 0743426374. ස්තූතියි.";
+
+  let played = false;
+
+  function playWelcome(){
+    if(played || !window.speechSynthesis) return;
+
+    const voices = speechSynthesis.getVoices();
+    if(!voices.length) return;
+
+    played = true;
+
+    const msg = new SpeechSynthesisUtterance(welcomeText);
+    msg.lang = "si-LK";
+    msg.rate = 0.88;
+    msg.pitch = 1.15;
+    msg.volume = 1;
+
+    const sinhalaVoice = voices.find(v =>
+      v.lang.toLowerCase().startsWith("si")
+    );
+
+    if(sinhalaVoice) msg.voice = sinhalaVoice;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(msg);
+  }
+
+  window.addEventListener("load",function(){
+    if(!window.speechSynthesis) return;
+
+    speechSynthesis.onvoiceschanged = playWelcome;
+    setTimeout(playWelcome,1500);
+    setTimeout(playWelcome,3000);
+  });
+})();
+</script>
+
+<script>
+if('serviceWorker' in navigator)
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
