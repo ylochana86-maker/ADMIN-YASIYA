@@ -1,5 +1,5 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="si">
 <head>
 <meta charset="utf-8">
@@ -12,118 +12,105 @@
 
 <style>
 :root{
-  --bg:#050505;--panel:#101010;--red:#e50914;
-  --gold:#ffbf00;--text:#fff;--muted:#b9b9b9;
-  --line:rgba(255,255,255,.09);
+--bg:#050505;--panel:#101010;--red:#e50914;
+--gold:#ffbf00;--text:#fff;--line:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
 body{
- margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
- background:radial-gradient(circle at 50% -10%,#4a0707 0,#100000 28%,var(--bg) 62%);
- color:var(--text);min-height:100vh
+margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+background:radial-gradient(circle at 50% -10%,#4a0707 0,#100000 28%,var(--bg) 62%);
+color:var(--text);min-height:100vh
 }
 a{text-decoration:none;color:inherit}
 .wrap{max-width:720px;margin:auto;padding:16px 14px 34px}
 .hero{
- position:relative;overflow:hidden;border:1px solid rgba(255,50,50,.28);
- border-radius:24px;padding:22px 18px;text-align:center;
- background:linear-gradient(145deg,#210000,#090909 60%,#1a0000);
- box-shadow:0 0 35px rgba(255,0,0,.14)
+position:relative;overflow:hidden;border:1px solid rgba(255,50,50,.28);
+border-radius:24px;padding:22px 18px;text-align:center;
+background:linear-gradient(145deg,#210000,#090909 60%,#1a0000);
+box-shadow:0 0 35px rgba(255,0,0,.14)
 }
 .hero:before,.hero:after{
- content:"";position:absolute;width:150px;height:150px;border-radius:50%;
- background:rgba(255,0,0,.12);filter:blur(30px)
+content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+background:rgba(255,0,0,.12);filter:blur(30px)
 }
 .hero:before{left:-70px;top:-70px}
 .hero:after{right:-70px;bottom:-70px}
 .logo{
- width:94px;height:94px;border-radius:22px;object-fit:cover;
- border:2px solid #ff2b2b;box-shadow:0 0 24px rgba(255,0,0,.35);
- position:relative
+width:94px;height:94px;border-radius:22px;object-fit:cover;
+border:2px solid #ff2b2b;box-shadow:0 0 24px rgba(255,0,0,.35);
+position:relative
 }
 h1{font-size:26px;margin:12px 0 3px;letter-spacing:.5px}
 .tag{color:#ffcf4a;font-weight:800;font-size:13px;letter-spacing:1.5px}
 .section{margin-top:18px}
-.title{
- display:flex;align-items:center;gap:9px;
- margin:0 0 11px;font-size:18px
-}
+.title{display:flex;align-items:center;gap:9px;margin:0 0 11px;font-size:18px}
 .title:before{
- content:"";width:5px;height:23px;border-radius:5px;
- background:linear-gradient(#ff3333,#ffb000)
+content:"";width:5px;height:23px;border-radius:5px;
+background:linear-gradient(#ff3333,#ffb000)
 }
 .card{
- background:linear-gradient(145deg,rgba(25,25,25,.96),rgba(10,10,10,.96));
- border:1px solid var(--line);border-radius:18px;padding:14px;
- box-shadow:0 8px 25px rgba(0,0,0,.28)
+background:linear-gradient(145deg,rgba(25,25,25,.96),rgba(10,10,10,.96));
+border:1px solid var(--line);border-radius:18px;padding:14px;
+box-shadow:0 8px 25px rgba(0,0,0,.28)
 }
 input{
- width:100%;padding:14px 15px;border-radius:13px;
- border:1px solid #333;background:#080808;
- color:#fff;outline:none;font-size:15px
+width:100%;padding:14px 15px;border-radius:13px;
+border:1px solid #333;background:#080808;color:#fff;
+outline:none;font-size:15px
 }
 input:focus{border-color:#e11;box-shadow:0 0 0 3px rgba(229,9,20,.12)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .item{
- padding:14px 12px;border-radius:15px;border:1px solid #292929;
- background:#111;cursor:pointer;transition:.15s;position:relative
+padding:14px 12px;border-radius:15px;border:1px solid #292929;
+background:#111;cursor:pointer;transition:.15s;position:relative
 }
 .item:hover{transform:translateY(-1px);border-color:#8c1717}
 .item.selected{
- border-color:#ff2a2a;background:linear-gradient(145deg,#2a0606,#111);
- box-shadow:0 0 0 1px #ff2a2a inset
+border-color:#ff2a2a;background:linear-gradient(145deg,#2a0606,#111);
+box-shadow:0 0 0 1px #ff2a2a inset
 }
 .diamond{font-weight:900;font-size:17px}
 .price{color:#ffcc42;font-weight:900;margin-top:5px}
 .badge{
- position:absolute;right:9px;top:9px;font-size:9px;
- background:#d90a15;padding:3px 6px;border-radius:10px
+position:absolute;right:9px;top:9px;font-size:9px;
+background:#d90a15;padding:3px 6px;border-radius:10px
 }
 .paynum{display:flex;gap:8px;align-items:center}
 .paynum code{
- flex:1;background:#050505;border:1px solid #2b2b2b;
- padding:13px;border-radius:12px;font-size:17px;
- font-weight:800;letter-spacing:1px
+flex:1;background:#050505;border:1px solid #2b2b2b;
+padding:13px;border-radius:12px;font-size:17px;
+font-weight:800;letter-spacing:1px
 }
 button{border:0;border-radius:12px;padding:12px 14px;font-weight:900;cursor:pointer}
 .copy{background:#242424;color:#fff}
 .notice{
- margin-top:10px;color:#ffd1d1;background:rgba(160,0,0,.18);
- border:1px solid rgba(255,50,50,.25);
- padding:12px;border-radius:12px;font-size:13px;line-height:1.5
+margin-top:10px;color:#ffd1d1;background:rgba(160,0,0,.18);
+border:1px solid rgba(255,50,50,.25);
+padding:12px;border-radius:12px;font-size:13px;line-height:1.5
 }
 .order{
- width:100%;margin-top:12px;padding:16px;
- background:linear-gradient(90deg,#d80816,#ff3a19);
- color:#fff;font-size:17px;box-shadow:0 8px 25px rgba(229,9,20,.22)
+width:100%;margin-top:12px;padding:16px;
+background:linear-gradient(90deg,#d80816,#ff3a19);
+color:#fff;font-size:17px;box-shadow:0 8px 25px rgba(229,9,20,.22)
 }
 .wa{
- display:flex;justify-content:center;align-items:center;gap:8px;
- margin-top:12px;padding:14px;border:1px solid #197d43;
- background:#0c2519;color:#d9ffe8;border-radius:13px;font-weight:900
+display:flex;justify-content:center;align-items:center;gap:8px;
+margin-top:12px;padding:14px;border:1px solid #197d43;
+background:#0c2519;color:#d9ffe8;border-radius:13px;font-weight:900
 }
 .summary{
- display:flex;justify-content:space-between;gap:12px;
- padding:12px 0;color:#ddd;border-top:1px solid #222;margin-top:12px
+display:flex;justify-content:space-between;gap:12px;
+padding:12px 0;color:#ddd;border-top:1px solid #222;margin-top:12px
 }
 .footer{text-align:center;color:#777;font-size:12px;margin-top:22px}
-
-/* VOICE BUTTONS */
-.voice-controls{
- display:flex;gap:10px;margin-top:15px;justify-content:center;flex-wrap:wrap
-}
-.voice-btn{
- background:#e50914;color:white;padding:13px 18px;
- border-radius:30px;font-size:13px
-}
+.voice-controls{display:flex;gap:10px;margin-top:15px;justify-content:center;flex-wrap:wrap}
+.voice-btn{background:#e50914;color:white;padding:13px 18px;border-radius:30px;font-size:13px}
 .voice-stop{background:#292929;color:white}
-#voiceStatus{
- text-align:center;color:#ffcc42;font-size:12px;margin-top:10px
-}
+#voiceStatus{text-align:center;color:#ffcc42;font-size:12px;margin-top:10px}
 @media(max-width:430px){
- .grid{grid-template-columns:1fr 1fr}
- .item{padding:12px 9px}
- .diamond{font-size:15px}
+.grid{grid-template-columns:1fr 1fr}
+.item{padding:12px 9px}
+.diamond{font-size:15px}
 }
 </style>
 </head>
@@ -137,14 +124,10 @@ button{border:0;border-radius:12px;padding:12px 14px;font-weight:900;cursor:poin
 <div class="tag">YASIYA STORE • FREE FIRE TOP UP</div>
 
 <div class="voice-controls">
-<button class="voice-btn" onclick="playWelcome()">
-🔊 TEST WELCOME VOICE
-</button>
-<button class="voice-btn voice-stop" onclick="stopWelcome()">
-⏹ STOP
-</button>
+<button class="voice-btn" onclick="playWelcome()">🔊 PLAY WELCOME VOICE</button>
+<button class="voice-btn voice-stop" onclick="stopWelcome()">⏹ STOP</button>
 </div>
-<div id="voiceStatus">Welcome Voice Ready</div>
+<div id="voiceStatus">Male Welcome Voice Ready</div>
 </header>
 
 <section class="section">
@@ -181,9 +164,7 @@ button{border:0;border-radius:12px;padding:12px 14px;font-weight:900;cursor:poin
 <code id="ezcash">0761874688</code>
 <button class="copy" onclick="copyText('0761874688',this)">COPY</button>
 </div>
-<div class="notice">
-ඔබ ගෙවන සෑම ගෙවීමකදීම LKR 20 සේවා ගාස්තුව ගෙවීමට කාරුණික වන්න.
-</div>
+<div class="notice">ඔබ ගෙවන සෑම ගෙවීමකදීම LKR 20 සේවා ගාස්තුව ගෙවීමට කාරුණික වන්න.</div>
 </div>
 </section>
 
@@ -201,9 +182,7 @@ button{border:0;border-radius:12px;padding:12px 14px;font-weight:900;cursor:poin
 <span>Total</span><b id="total">LKR 0/=</b>
 </div>
 <button class="order" onclick="orderNow()">ORDER NOW</button>
-<a class="wa" href="https://wa.me/94761874688" target="_blank">
-💬 WhatsApp: 0761874688
-</a>
+<a class="wa" href="https://wa.me/94761874688" target="_blank">💬 WhatsApp: 0761874688</a>
 </div>
 </section>
 
@@ -212,156 +191,154 @@ button{border:0;border-radius:12px;padding:12px 14px;font-weight:900;cursor:poin
 
 <script>
 const diamonds=[
- ["💎 25","100"],["💎 50","190"],["💎 100","320"],
- ["💎 200","650"],["💎 310","960"],["💎 520","1580"],
- ["💎 830","2590"],["💎 1060","3000"],["💎 1580","4600"]
+["💎 25","100"],["💎 50","190"],["💎 100","320"],
+["💎 200","650"],["💎 310","960"],["💎 520","1580"],
+["💎 830","2590"],["💎 1060","3000"],["💎 1580","4600"]
 ];
 
 const memberships=[
- ["Weekly Lite","140"],["Weekly","560"],
- ["Monthly","2850"],["VIP","3400"],["SVIP","5100"]
+["Weekly Lite","140"],["Weekly","560"],
+["Monthly","2850"],["VIP","3400"],["SVIP","5100"]
 ];
 
 let selected=null;
 
 function render(list,id){
- const el=document.getElementById(id);
- el.innerHTML=list.map((x,i)=>`
- <div class="item" data-name="${x[0]}" data-price="${x[1]}">
- ${i===0&&id==='memberships'?'<span class="badge">POPULAR</span>':''}
- <div class="diamond">${x[0]}</div>
- <div class="price">LKR ${Number(x[1]).toLocaleString()}/=</div>
- </div>`).join('');
+const el=document.getElementById(id);
+el.innerHTML=list.map((x,i)=>`
+<div class="item" data-name="${x[0]}" data-price="${x[1]}">
+${i===0&&id==='memberships'?'<span class="badge">POPULAR</span>':''}
+<div class="diamond">${x[0]}</div>
+<div class="price">LKR ${Number(x[1]).toLocaleString()}/=</div>
+</div>`).join('');
 
- el.querySelectorAll('.item').forEach(card=>{
-  card.addEventListener('click',()=>select(card));
- });
+el.querySelectorAll('.item').forEach(card=>{
+card.addEventListener('click',()=>select(card));
+});
 }
 
 function select(card){
- document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));
- card.classList.add('selected');
- selected={name:card.dataset.name,price:Number(card.dataset.price)};
- document.getElementById('selected').textContent=selected.name;
- document.getElementById('total').textContent='LKR '+selected.price.toLocaleString()+'/=';
+document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));
+card.classList.add('selected');
+selected={name:card.dataset.name,price:Number(card.dataset.price)};
+document.getElementById('selected').textContent=selected.name;
+document.getElementById('total').textContent='LKR '+selected.price.toLocaleString()+'/=';
 }
 
 async function copyText(text,btn){
- try{
-  await navigator.clipboard.writeText(text);
-  btn.textContent='COPIED';
-  setTimeout(()=>btn.textContent='COPY',1200);
- }catch(e){alert('Number: '+text);}
+try{
+await navigator.clipboard.writeText(text);
+btn.textContent='COPIED';
+setTimeout(()=>btn.textContent='COPY',1200);
+}catch(e){alert('Number: '+text);}
 }
 
 function orderNow(){
- const player=document.getElementById('playerId').value.trim();
- const rn=document.getElementById('rn').value.trim();
+const player=document.getElementById('playerId').value.trim();
+const rn=document.getElementById('rn').value.trim();
 
- if(!player){alert('Player ID එක ඇතුළත් කරන්න.');return;}
- if(!selected){alert('Package එකක් තෝරන්න.');return;}
- if(!rn){alert('RN Number එක ඇතුළත් කරන්න.');return;}
+if(!player){alert('Player ID එක ඇතුළත් කරන්න.');return;}
+if(!selected){alert('Package එකක් තෝරන්න.');return;}
+if(!rn){alert('RN Number එක ඇතුළත් කරන්න.');return;}
 
- const msg=`YASIYA STORE ORDER%0A%0APlayer ID: ${encodeURIComponent(player)}%0APackage: ${encodeURIComponent(selected.name)}%0APrice: LKR ${selected.price}%0ARN Number: ${encodeURIComponent(rn)}%0A%0AEZ Cash: 0761874688`;
-
- window.open('https://wa.me/94761874688?text='+msg,'_blank');
+const msg=`YASIYA STORE ORDER%0A%0APlayer ID: ${encodeURIComponent(player)}%0APackage: ${encodeURIComponent(selected.name)}%0APrice: LKR ${selected.price}%0ARN Number: ${encodeURIComponent(rn)}%0A%0AEZ Cash: 0761874688`;
+window.open('https://wa.me/94761874688?text='+msg,'_blank');
 }
 
 render(diamonds,'diamonds');
 render(memberships,'memberships');
 </script>
 
-<!-- WELCOME VOICE -->
+<!-- MALE WELCOME VOICE -->
 <script>
-const welcomeText =
-"Welcome to ADMIN YASIYA DIAMOND STORE. " +
-"ඔයාට අවශ්‍ය YouTube Account, TikTok Account, " +
-"Free Fire Account, Facebook සහ Telegram Account, " +
-"Free Fire ID Topup, මරණ දැන්වීම්, Admin Logo, " +
-"Normal Logo, YouTube Intro සහ Websites " +
-"එකම තැනකින් මිලදී ගන්න ඔයත් අදම එක්වන්න. " +
-"ADMIN YASIYA ACCOUNT AND DIAMOND STORE. " +
-"නොකඩවා අවුරුදු දෙකක විශ්වාසය නොබිඳවා රැක ඇත. " +
+const welcomeText=
+"Welcome to ADMIN YASIYA DIAMOND STORE. "+
+"ඔයාට අවශ්‍ය YouTube Account, TikTok Account, "+
+"Free Fire Account, Facebook සහ Telegram Account, "+
+"Free Fire ID Topup, මරණ දැන්වීම්, Admin Logo, "+
+"Normal Logo, YouTube Intro සහ Websites "+
+"එකම තැනකින් මිලදී ගන්න ඔයත් අදම එක්වන්න. "+
+"ADMIN YASIYA ACCOUNT AND DIAMOND STORE. "+
+"නොකඩවා අවුරුදු දෙකක විශ්වාසය නොබිඳවා රැක ඇත. "+
 "Contact by 0743426374. ස්තූතියි.";
 
-let welcomePlayed=false;
+function getMaleVoice(voices){
+return voices.find(v=>
+/male|man|david|daniel|mark|george/i.test(v.name)
+);
+}
 
 function playWelcome(){
- if(!('speechSynthesis' in window)){
-  document.getElementById('voiceStatus').textContent=
-  'මෙම Browser එක Voice සඳහා සහය නොදක්වයි.';
-  return;
- }
+if(!window.speechSynthesis){
+document.getElementById('voiceStatus').textContent=
+"Voice support unavailable";
+return;
+}
 
- speechSynthesis.cancel();
+speechSynthesis.cancel();
 
- const voices=speechSynthesis.getVoices();
- const msg=new SpeechSynthesisUtterance(welcomeText);
+const voices=speechSynthesis.getVoices();
+const msg=new SpeechSynthesisUtterance(welcomeText);
 
- // Prefer a Sinhala voice if installed
- const sinhala=voices.find(v=>v.lang.toLowerCase().startsWith('si'));
+const male=getMaleVoice(voices);
+const sinhala=voices.find(v=>v.lang.toLowerCase().startsWith('si'));
 
- // Otherwise use an available voice
- const female=voices.find(v=>
-  /female|woman/i.test(v.name)
- );
+if(male){
+msg.voice=male;
+msg.lang=male.lang;
+}else if(sinhala){
+msg.voice=sinhala;
+msg.lang=sinhala.lang;
+}else{
+msg.lang='si-LK';
+}
 
- if(sinhala){
-  msg.voice=sinhala;
-  msg.lang=sinhala.lang;
- }else if(female){
-  msg.voice=female;
-  msg.lang=female.lang;
- }else{
-  msg.lang='si-LK';
- }
+msg.rate=0.88;
+msg.pitch=0.85;
+msg.volume=1;
 
- msg.rate=0.88;
- msg.pitch=1.12;
- msg.volume=1;
+msg.onstart=()=>{
+document.getElementById('voiceStatus').textContent="🔊 Welcome Voice Playing...";
+};
 
- msg.onstart=()=>{
-  welcomePlayed=true;
-  document.getElementById('voiceStatus').textContent='🔊 Welcome Voice Playing...';
- };
+msg.onend=()=>{
+document.getElementById('voiceStatus').textContent="Welcome Voice Finished";
+};
 
- msg.onend=()=>{
-  document.getElementById('voiceStatus').textContent='Welcome Voice Finished';
- };
+msg.onerror=(e)=>{
+document.getElementById('voiceStatus').textContent="Voice Error: "+e.error;
+};
 
- msg.onerror=(e)=>{
-  document.getElementById('voiceStatus').textContent='Voice Error: '+e.error;
- };
-
- speechSynthesis.speak(msg);
+speechSynthesis.speak(msg);
 }
 
 function stopWelcome(){
- if('speechSynthesis' in window){
-  speechSynthesis.cancel();
-  document.getElementById('voiceStatus').textContent='Voice Stopped';
- }
+if(window.speechSynthesis){
+speechSynthesis.cancel();
+document.getElementById('voiceStatus').textContent="Voice Stopped";
+}
 }
 
-// Load available voices
-if('speechSynthesis' in window){
- speechSynthesis.getVoices();
- speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+// Try autoplay after page loads
+window.addEventListener('load',()=>{
+if(window.speechSynthesis){
+speechSynthesis.getVoices();
+setTimeout(()=>{
+playWelcome();
+},2000);
+}
+});
 
- // Attempt autoplay. Browser may block it.
- window.addEventListener('load',()=>{
-  setTimeout(()=>{
-   if(!welcomePlayed){
-    playWelcome();
-   }
-  },1500);
- });
+if(window.speechSynthesis){
+speechSynthesis.onvoiceschanged=()=>{
+speechSynthesis.getVoices();
+};
 }
 </script>
 
 <script>
 if('serviceWorker' in navigator){
- navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 
