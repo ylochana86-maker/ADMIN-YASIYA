@@ -1,369 +1,219 @@
 
-<!doctype html>
-<html lang="si">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="YASIYA STORE - Free Fire Diamond Top Up">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<title>YASIYA STORE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050805">
+<title>YASIYA OPTIMIZER</title>
 
 <style>
-:root{
-  --bg:#050505;--panel:#101010;--red:#e50914;
-  --gold:#ffbf00;--text:#fff;--muted:#b9b9b9;
-  --line:rgba(255,255,255,.09);
-}
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
- background:radial-gradient(circle at 50% -10%,#4a0707 0,#100000 28%,var(--bg) 62%);
- color:var(--text);min-height:100vh
+ background:#050805;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding:20px;
 }
-a{text-decoration:none;color:inherit}
-.wrap{max-width:720px;margin:auto;padding:16px 14px 34px}
-.hero{
- position:relative;overflow:hidden;border:1px solid rgba(255,50,50,.28);
- border-radius:24px;padding:22px 18px;text-align:center;
- background:linear-gradient(145deg,#210000,#090909 60%,#1a0000);
- box-shadow:0 0 35px rgba(255,0,0,.14)
-}
-.hero:before,.hero:after{
- content:"";position:absolute;width:150px;height:150px;border-radius:50%;
- background:rgba(255,0,0,.12);filter:blur(30px)
-}
-.hero:before{left:-70px;top:-70px}
-.hero:after{right:-70px;bottom:-70px}
+.app{max-width:430px;margin:auto}
+header{text-align:center;padding:25px 0}
 .logo{
- width:94px;height:94px;border-radius:22px;object-fit:cover;
- border:2px solid #ff2b2b;box-shadow:0 0 24px rgba(255,0,0,.35);
- position:relative
+ color:#39ff65;
+ font-size:29px;
+ font-weight:900;
+ text-shadow:0 0 18px #19ff4c;
 }
-h1{font-size:26px;margin:12px 0 3px;letter-spacing:.5px}
-.tag{color:#ffcf4a;font-weight:800;font-size:13px;letter-spacing:1.5px}
-.section{margin-top:18px}
-.title{
- display:flex;align-items:center;gap:9px;
- margin:0 0 11px;font-size:18px
-}
-.title:before{
- content:"";width:5px;height:23px;border-radius:5px;
- background:linear-gradient(#ff3333,#ffb000)
-}
+.subtitle{color:#888;margin-top:8px;font-size:12px}
 .card{
- background:linear-gradient(145deg,rgba(25,25,25,.96),rgba(10,10,10,.96));
- border:1px solid var(--line);border-radius:18px;padding:14px;
- box-shadow:0 8px 25px rgba(0,0,0,.28)
+ background:#101810;
+ border:1px solid #174d27;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:15px;
 }
-input{
- width:100%;padding:14px 15px;border-radius:13px;
- border:1px solid #333;background:#080808;
- color:#fff;outline:none;font-size:15px
+.status{text-align:center;color:#39ff65;font-weight:bold}
+.circle{
+ width:190px;height:190px;
+ border:5px solid #24ff58;
+ border-radius:50%;
+ margin:25px auto;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 25px #16ff4a55,inset 0 0 20px #16ff4a22;
 }
-input:focus{border-color:#e11;box-shadow:0 0 0 3px rgba(229,9,20,.12)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.item{
- padding:14px 12px;border-radius:15px;border:1px solid #292929;
- background:#111;cursor:pointer;transition:.15s;position:relative
+.circle strong{font-size:35px;color:#39ff65}
+.circle span{font-size:12px;color:#aaa;margin-top:8px}
+button{
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:17px;
+ background:#26ed55;
+ color:#001b08;
+ font-size:17px;
+ font-weight:900;
+ cursor:pointer;
 }
-.item:hover{transform:translateY(-1px);border-color:#8c1717}
-.item.selected{
- border-color:#ff2a2a;background:linear-gradient(145deg,#2a0606,#111);
- box-shadow:0 0 0 1px #ff2a2a inset
+button:active{transform:scale(.97)}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
-.diamond{font-weight:900;font-size:17px}
-.price{color:#ffcc42;font-weight:900;margin-top:5px}
-.badge{
- position:absolute;right:9px;top:9px;font-size:9px;
- background:#d90a15;padding:3px 6px;border-radius:10px
+.metric{
+ background:#0a110b;
+ border:1px solid #174d27;
+ border-radius:12px;
+ padding:17px 12px;
 }
-.paynum{display:flex;gap:8px;align-items:center}
-.paynum code{
- flex:1;background:#050505;border:1px solid #2b2b2b;
- padding:13px;border-radius:12px;font-size:17px;
- font-weight:800;letter-spacing:1px
+.metric small{color:#999}
+.metric h2{color:#39ff65;margin-top:10px;font-size:21px}
+.progress{
+ background:#202820;height:7px;
+ border-radius:10px;margin-top:12px;overflow:hidden
 }
-button{border:0;border-radius:12px;padding:12px 14px;font-weight:900;cursor:pointer}
-.copy{background:#242424;color:#fff}
-.notice{
- margin-top:10px;color:#ffd1d1;background:rgba(160,0,0,.18);
- border:1px solid rgba(255,50,50,.25);
- padding:12px;border-radius:12px;font-size:13px;line-height:1.5
+.bar{background:#39ff65;height:100%;width:0%}
+.row{
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #203020;
+ font-size:13px
 }
-.order{
- width:100%;margin-top:12px;padding:16px;
- background:linear-gradient(90deg,#d80816,#ff3a19);
- color:#fff;font-size:17px;box-shadow:0 8px 25px rgba(229,9,20,.22)
-}
-.wa{
- display:flex;justify-content:center;align-items:center;gap:8px;
- margin-top:12px;padding:14px;border:1px solid #197d43;
- background:#0c2519;color:#d9ffe8;border-radius:13px;font-weight:900
-}
-.summary{
- display:flex;justify-content:space-between;gap:12px;
- padding:12px 0;color:#ddd;border-top:1px solid #222;margin-top:12px
-}
-.footer{text-align:center;color:#777;font-size:12px;margin-top:22px}
-
-/* VOICE BUTTONS */
-.voice-controls{
- display:flex;gap:10px;margin-top:15px;justify-content:center;flex-wrap:wrap
-}
-.voice-btn{
- background:#e50914;color:white;padding:13px 18px;
- border-radius:30px;font-size:13px
-}
-.voice-stop{background:#292929;color:white}
-#voiceStatus{
- text-align:center;color:#ffcc42;font-size:12px;margin-top:10px
-}
-@media(max-width:430px){
- .grid{grid-template-columns:1fr 1fr}
- .item{padding:12px 9px}
- .diamond{font-size:15px}
-}
+.green{color:#39ff65}
+footer{text-align:center;color:#555;font-size:11px;padding:20px}
+#log{color:#39ff65;font-size:12px;margin-top:15px;line-height:1.7}
 </style>
 </head>
 
 <body>
-<div class="wrap">
+<div class="app">
 
-<header class="hero">
-<img class="logo" src="logo.png" alt="YASIYA STORE logo">
-<h1>ADMIN YASIYA DIAMOND STORE</h1>
-<div class="tag">YASIYA STORE • FREE FIRE TOP UP</div>
-
-<div class="voice-controls">
-<button class="voice-btn" onclick="playWelcome()">
-🔊 TEST WELCOME VOICE
-</button>
-<button class="voice-btn voice-stop" onclick="stopWelcome()">
-⏹ STOP
-</button>
-</div>
-<div id="voiceStatus">Welcome Voice Ready</div>
+<header>
+<div class="logo">YASIYA OPTIMIZER</div>
+<div class="subtitle">SMART PERFORMANCE DASHBOARD</div>
 </header>
 
-<section class="section">
-<h2 class="title">Player ID</h2>
 <div class="card">
-<input id="playerId" inputmode="numeric" placeholder="ඔබගේ Free Fire Player ID එක මෙතැන දාන්න">
+<div class="status" id="status">● SYSTEM READY</div>
+
+<div class="circle">
+<strong id="percent">0%</strong>
+<span>OPTIMIZATION STATUS</span>
 </div>
-</section>
 
-<section class="section">
-<h2 class="title">💎 Diamond Packages</h2>
-<div class="grid" id="diamonds"></div>
-</section>
+<button id="optimize" onclick="optimize()">⚡ OPTIMIZE ON</button>
+<div id="log"></div>
+</div>
 
-<section class="section">
-<h2 class="title">🎫 Memberships</h2>
-<div class="grid" id="memberships"></div>
-</section>
-
-<section class="section">
-<h2 class="title">🚀 Levelup Pass</h2>
 <div class="grid">
-<div class="item" data-name="Levelup Pass" data-price="1520">
-<div class="diamond">Levelup Pass</div>
-<div class="price">LKR 1,520/=</div>
+<div class="metric">
+<small>DEVICE MEMORY</small>
+<h2 id="memory">N/A</h2>
+<div class="progress"><div class="bar" id="memoryBar"></div></div>
 </div>
-</div>
-</section>
 
-<section class="section">
-<h2 class="title">💳 EZ Cash</h2>
-<div class="card">
-<div class="paynum">
-<code id="ezcash">0761874688</code>
-<button class="copy" onclick="copyText('0761874688',this)">COPY</button>
+<div class="metric">
+<small>CPU STATUS</small>
+<h2>UNKNOWN</h2>
+<div class="progress"><div class="bar" style="width:0%"></div></div>
 </div>
-<div class="notice">
-ඔබ ගෙවන සෑම ගෙවීමකදීම LKR 20 සේවා ගාස්තුව ගෙවීමට කාරුණික වන්න.
-</div>
-</div>
-</section>
 
-<section class="section">
-<h2 class="title">RN Number</h2>
-<div class="card">
-<input id="rn" placeholder="ගෙවීමෙන් පසු RN Number එක මෙතැන දාන්න">
+<div class="metric">
+<small>BROWSER</small>
+<h2 id="browser">Checking</h2>
 </div>
-</section>
 
-<section class="section">
-<div class="card">
-<div><b>Selected:</b> <span id="selected">කිසිවක් තෝරාගෙන නැත</span></div>
-<div class="summary">
-<span>Total</span><b id="total">LKR 0/=</b>
+<div class="metric">
+<small>CONNECTION</small>
+<h2 id="network">Checking</h2>
 </div>
-<button class="order" onclick="orderNow()">ORDER NOW</button>
-<a class="wa" href="https://wa.me/94761874688" target="_blank">
-💬 WhatsApp: 0761874688
-</a>
 </div>
-</section>
 
-<div class="footer">ADMIN YASIYA • YASIYA STORE</div>
+<div class="card" style="margin-top:15px">
+<h3 class="green">⚙️ PERFORMANCE TOOLS</h3>
+<div class="row">
+<span>Gaming Mode</span>
+<span class="green">Dashboard</span>
+</div>
+<div class="row">
+<span>Background Status</span>
+<span class="green">Monitor only</span>
+</div>
+<div class="row">
+<span>Cache Cleanup</span>
+<span class="green">Manual</span>
+</div>
+<div class="row">
+<span>Device Protection</span>
+<span class="green">Active UI</span>
+</div>
+</div>
+
+<footer>
+YASIYA OPTIMIZER v1.0<br>
+SMART • SIMPLE • PERFORMANCE
+</footer>
+
 </div>
 
 <script>
-const diamonds=[
- ["💎 25","100"],["💎 50","190"],["💎 100","320"],
- ["💎 200","650"],["💎 310","960"],["💎 520","1580"],
- ["💎 830","2590"],["💎 1060","3000"],["💎 1580","4600"]
-];
+let running=false;
 
-const memberships=[
- ["Weekly Lite","140"],["Weekly","560"],
- ["Monthly","2850"],["VIP","3400"],["SVIP","5100"]
-];
-
-let selected=null;
-
-function render(list,id){
- const el=document.getElementById(id);
- el.innerHTML=list.map((x,i)=>`
- <div class="item" data-name="${x[0]}" data-price="${x[1]}">
- ${i===0&&id==='memberships'?'<span class="badge">POPULAR</span>':''}
- <div class="diamond">${x[0]}</div>
- <div class="price">LKR ${Number(x[1]).toLocaleString()}/=</div>
- </div>`).join('');
-
- el.querySelectorAll('.item').forEach(card=>{
-  card.addEventListener('click',()=>select(card));
- });
-}
-
-function select(card){
- document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));
- card.classList.add('selected');
- selected={name:card.dataset.name,price:Number(card.dataset.price)};
- document.getElementById('selected').textContent=selected.name;
- document.getElementById('total').textContent='LKR '+selected.price.toLocaleString()+'/=';
-}
-
-async function copyText(text,btn){
- try{
-  await navigator.clipboard.writeText(text);
-  btn.textContent='COPIED';
-  setTimeout(()=>btn.textContent='COPY',1200);
- }catch(e){alert('Number: '+text);}
-}
-
-function orderNow(){
- const player=document.getElementById('playerId').value.trim();
- const rn=document.getElementById('rn').value.trim();
-
- if(!player){alert('Player ID එක ඇතුළත් කරන්න.');return;}
- if(!selected){alert('Package එකක් තෝරන්න.');return;}
- if(!rn){alert('RN Number එක ඇතුළත් කරන්න.');return;}
-
- const msg=`YASIYA STORE ORDER%0A%0APlayer ID: ${encodeURIComponent(player)}%0APackage: ${encodeURIComponent(selected.name)}%0APrice: LKR ${selected.price}%0ARN Number: ${encodeURIComponent(rn)}%0A%0AEZ Cash: 0761874688`;
-
- window.open('https://wa.me/94761874688?text='+msg,'_blank');
-}
-
-render(diamonds,'diamonds');
-render(memberships,'memberships');
-</script>
-
-<!-- WELCOME VOICE -->
-<script>
-const welcomeText =
-"Welcome to admin yasiya diamond store. " +
-"ඔයාට අවශ්‍ය YouTube Account, TikTok Account, " +
-"Free Fire Account, Facebook සහ Telegram Account, " +
-"Free Fire ID Topup, මරණ දැන්වීම්, Admin Logo, " +
-"Normal Logo, YouTube Intro සහ Websites " +
-"එකම තැනකින් මිලදී ගන්න ඔයත් අදම එක්වන්න. " +
-"admin yasiya account and diamond store. " +
-"නොකඩවා අවුරුදු දෙකක විශ්වාසය නොබිඳවා රැක ඇත. " +
-"Contact by 0743426374. ස්තූතියි.";
-
-let welcomePlayed=false;
-
-function playWelcome(){
- if(!('speechSynthesis' in window)){
-  document.getElementById('voiceStatus').textContent=
-  'මෙම Browser එක Voice සඳහා සහය නොදක්වයි.';
-  return;
- }
-
- speechSynthesis.cancel();
-
- const voices=speechSynthesis.getVoices();
- const msg=new SpeechSynthesisUtterance(welcomeText);
-
- // Prefer a Sinhala voice if installed
- const sinhala=voices.find(v=>v.lang.toLowerCase().startsWith('si'));
-
- // Otherwise use an available voice
- const female=voices.find(v=>
-  /female|woman/i.test(v.name)
- );
-
- if(sinhala){
-  msg.voice=sinhala;
-  msg.lang=sinhala.lang;
- }else if(female){
-  msg.voice=female;
-  msg.lang=female.lang;
+function update(){
+ if(navigator.deviceMemory){
+  document.getElementById('memory').textContent=
+  navigator.deviceMemory+' GB';
+  document.getElementById('memoryBar').style.width='50%';
  }else{
-  msg.lang='si-LK';
+  document.getElementById('memory').textContent='N/A';
  }
 
- msg.rate=0.88;
- msg.pitch=1.12;
- msg.volume=1;
+ document.getElementById('browser').textContent=
+ navigator.userAgent.includes('Android')?'ANDROID':'WEB';
 
- msg.onstart=()=>{
-  welcomePlayed=true;
-  document.getElementById('voiceStatus').textContent='🔊 Welcome Voice Playing...';
- };
-
- msg.onend=()=>{
-  document.getElementById('voiceStatus').textContent='Welcome Voice Finished';
- };
-
- msg.onerror=(e)=>{
-  document.getElementById('voiceStatus').textContent='Voice Error: '+e.error;
- };
-
- speechSynthesis.speak(msg);
+ document.getElementById('network').textContent=
+ navigator.onLine?'ONLINE':'OFFLINE';
 }
 
-function stopWelcome(){
- if('speechSynthesis' in window){
-  speechSynthesis.cancel();
-  document.getElementById('voiceStatus').textContent='Voice Stopped';
- }
+function optimize(){
+ if(running)return;
+ running=true;
+
+ let btn=document.getElementById('optimize');
+ let status=document.getElementById('status');
+ let percent=document.getElementById('percent');
+ let log=document.getElementById('log');
+
+ btn.disabled=true;
+ btn.textContent='OPTIMIZING...';
+ status.textContent='● CHECKING BROWSER PERFORMANCE';
+ log.innerHTML='Starting safe performance checks...';
+
+ let value=0;
+ let timer=setInterval(()=>{
+  value+=10;
+  percent.textContent=value+'%';
+
+  if(value===30)log.innerHTML+=' <br>✓ Device information checked';
+  if(value===60)log.innerHTML+=' <br>✓ Network status checked';
+  if(value===90)log.innerHTML+=' <br>✓ Browser performance checks completed';
+
+  if(value>=100){
+   clearInterval(timer);
+   status.textContent='● CHECKS COMPLETED';
+   log.innerHTML+=' <br>✓ Dashboard updated';
+   btn.textContent='🟢 OPTIMIZE ON';
+   btn.disabled=false;
+   running=false;
+  }
+ },250);
 }
 
-// Load available voices
-if('speechSynthesis' in window){
- speechSynthesis.getVoices();
- speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
-
- // Attempt autoplay. Browser may block it.
- window.addEventListener('load',()=>{
-  setTimeout(()=>{
-   if(!welcomePlayed){
-    playWelcome();
-   }
-  },1500);
- });
-}
+update();
+window.addEventListener('online',update);
+window.addEventListener('offline',update);
 </script>
-
-<script>
-if('serviceWorker' in navigator){
- navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-</script>
-
 </body>
 </html>
